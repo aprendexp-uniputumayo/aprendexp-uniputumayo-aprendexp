@@ -1,0 +1,6 @@
+# Archivos que Git no debe subir
+node_modules/
+.env
+.vscode/
+.DS_Store
+Thumbs.db
