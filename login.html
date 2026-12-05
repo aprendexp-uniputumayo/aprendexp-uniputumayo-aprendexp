@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AprendeXP | Iniciar sesión</title>
+
+  <!-- Las letras de AprendeXP: Fredoka para títulos y Outfit para el texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Los estilos los hace Daniel en css/login.css -->
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="login">
+
+    <!-- Lado izquierdo: la bienvenida, con la marca y lo que gana el estudiante -->
+    <section class="heroe">
+      <h1 class="marca">Aprende<span>XP</span></h1>
+      <p class="lema">Cada quiz es una misión.</p>
+      <p class="subtitulo">Responde, gana puntos y sube de nivel mientras refuerzas lo que ves en clase.</p>
+
+      <!-- Dibujo del trofeo con estrellas (las estrellas parpadean con el CSS) -->
+      <svg class="trofeo" viewBox="0 0 300 220" aria-hidden="true">
+        <polygon class="estrella e1" points="40,30 46,44 61,44 49,53 53,67 40,58 27,67 31,53 19,44 34,44" fill="#FFD23F"/>
+        <polygon class="estrella e2" points="260,40 265,52 278,52 268,60 272,73 260,65 248,73 252,60 242,52 255,52" fill="#2DE2C8"/>
+        <circle class="estrella e3" cx="250" cy="170" r="6" fill="#FF5E7E"/>
+        <circle class="estrella e4" cx="50" cy="180" r="5" fill="#FFFFFF"/>
+        <rect x="130" y="170" width="40" height="10" rx="3" fill="#FFD23F"/>
+        <rect x="142" y="150" width="16" height="24" fill="#F5B841"/>
+        <rect x="110" y="170" width="80" height="8" rx="4" fill="#FFD23F"/>
+        <path d="M95 60 H205 V95 C205 130 180 150 150 150 C120 150 95 130 95 95 Z" fill="#FFD23F"/>
+        <path d="M95 75 H75 C75 105 88 115 102 118" fill="none" stroke="#FFD23F" stroke-width="8"/>
+        <path d="M205 75 H225 C225 105 212 115 198 118" fill="none" stroke="#FFD23F" stroke-width="8"/>
+        <text x="150" y="118" text-anchor="middle" font-size="46" font-family="Fredoka, sans-serif" font-weight="700" fill="#5B21B6">XP</text>
+      </svg>
+
+      <ul class="beneficios">
+        <li>🎯 Gana XP por cada respuesta correcta</li>
+        <li>📈 Sube de nivel y supera tus propios récords</li>
+        <li>🏅 Desbloquea insignias y completa misiones</li>
+      </ul>
+    </section>
+
+    <!-- Lado derecho: el formulario para entrar -->
+    <section class="panel">
+      <!-- novalidate: las validaciones las hace Darwin en js/login.js -->
+      <form id="formLogin" class="tarjeta" novalidate>
+        <h2>Inicia sesión</h2>
+        <p class="ayuda">Entra con el correo que te entregó tu institución.</p>
+
+        <div class="campo">
+          <label for="correo">Correo</label>
+          <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" autocomplete="username" maxlength="150">
+        </div>
+
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="Mínimo 8 caracteres" autocomplete="current-password" maxlength="72">
+        </div>
+
+        <button type="submit" class="boton">Ingresar</button>
+
+        <!-- Aquí aparecen los mensajes de error o de éxito -->
+        <p id="mensaje" class="mensaje" role="alert"></p>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- La lógica la hace Darwin en js/login.js -->
+  <script src="js/login.js"></script>
+</body>
+</html>
