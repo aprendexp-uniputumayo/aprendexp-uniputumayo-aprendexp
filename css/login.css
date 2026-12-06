@@ -1,0 +1,235 @@
+/* Estilos de la pantalla de login de AprendeXP */
+/* Siguen el diseño del proyecto original: fondo violeta oscuro, bienvenida en degradado y botón dorado */
+
+/* 1. Colores y letras en un solo lugar: si cambian, se cambian aquí */
+:root {
+  --fondo: #1B0B3B;        /* violeta muy oscuro de toda la página */
+  --superficie: #2A1459;   /* fondo de los campos */
+  --borde: #5B3BB0;
+  --texto: #F4F6FB;
+  --suave: #C9B8FF;        /* textos de ayuda y etiquetas */
+  --oro: #FFD23F;          /* el botón y la palabra XP */
+  --exito: #4ADE80;
+  --error: #FF6B6B;
+  --letra-titulos: 'Fredoka', system-ui, sans-serif;
+  --letra-texto: 'Outfit', system-ui, sans-serif;
+}
+
+/* 2. Base: quita márgenes raros del navegador */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--letra-texto);
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+  line-height: 1.45;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* El borde dorado que aparece al moverse con la tecla Tab */
+:focus-visible {
+  outline: 2px solid var(--oro);
+  outline-offset: 2px;
+}
+
+/* 3. La página partida en dos: bienvenida a la izquierda, formulario a la derecha */
+.login {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+}
+
+/* 4. Lado izquierdo: degradado de violeta a naranja con dos brillos */
+.heroe {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 210, 63, 0.25), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(45, 226, 200, 0.22), transparent 45%),
+    linear-gradient(160deg, #5B21B6 0%, #B5179E 55%, #F97316 100%);
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.marca {
+  font-family: var(--letra-titulos);
+  font-size: 56px;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+.marca span {
+  color: var(--oro);
+}
+
+.lema {
+  font-family: var(--letra-titulos);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+  max-width: 12ch;
+  margin-bottom: 14px;
+}
+
+.subtitulo {
+  color: #F1E9FF;
+  font-size: 16px;
+  max-width: 40ch;
+  margin-bottom: 24px;
+}
+
+.trofeo {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 24px;
+}
+
+/* Las estrellas parpadean, cada una a destiempo */
+.estrella {
+  animation: parpadeo 2.4s ease-in-out infinite;
+}
+.e2 { animation-delay: 0.6s; }
+.e3 { animation-delay: 1.2s; }
+.e4 { animation-delay: 1.8s; }
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.beneficios {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  max-width: 380px;
+}
+
+.beneficios li {
+  background: rgba(27, 11, 59, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 14.5px;
+}
+
+/* 5. Lado derecho: el formulario centrado */
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 380px;
+  display: grid;
+  gap: 18px;
+}
+
+.tarjeta h2 {
+  font-family: var(--letra-titulos);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.ayuda {
+  color: var(--suave);
+  font-size: 14px;
+  margin-top: -10px;
+}
+
+/* Cada etiqueta queda encima de su campo */
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 13px;
+  color: var(--suave);
+}
+
+.campo input {
+  width: 100%;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 13px 14px;
+  font-size: 15px;
+  outline: none;
+}
+
+.campo input::placeholder {
+  color: #9C8BD6;
+}
+
+.campo input:focus {
+  border-color: var(--oro);
+}
+
+/* 6. El botón dorado */
+.boton {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--oro);
+  color: #1A1406;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.boton:hover {
+  filter: brightness(1.07);
+}
+
+/* 7. Los mensajes que muestra login.js */
+.mensaje {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Si no hay texto, la caja del mensaje no se ve */
+.mensaje:empty {
+  display: none;
+}
+
+.mensaje.error {
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  color: var(--error);
+}
+
+.mensaje.exito {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  color: var(--exito);
+}
+
+/* 8. Si la persona pidió menos movimiento en su equipo, las estrellas no parpadean */
+@media (prefers-reduced-motion: reduce) {
+  .estrella { animation: none; }
+}
+
+/* 9. En celular o pantallas angostas: todo en una sola columna */
+@media (max-width: 860px) {
+  .login { grid-template-columns: 1fr; }
+  .heroe { padding: 36px 26px; }
+  .marca { font-size: 40px; margin-bottom: 16px; }
+  .lema { font-size: 30px; }
+  .panel { padding: 32px 26px 56px; }
+}
